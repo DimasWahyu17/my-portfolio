@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { gmailComposeUrl, profile } from '../data/profile';
+import { profile } from '../data/profile';
 import Reveal from './Reveal';
 import Section from './Section';
 import TechIcon from './TechIcon';
@@ -24,6 +24,7 @@ const detailIconClasses = {
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [formState, setFormState] = useState('idle'); // idle | sending | success | error
 
   const copy = async () => {
     try {
@@ -39,16 +40,36 @@ export default function Contact() {
     { label: 'Phone', value: profile.phone, icon: 'phone', href: `tel:${profile.phone}` },
   ];
 
-  const openGmailDraft = (event) => {
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/' + profile.email;
+
+  const sendMessage = async (event) => {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const name = String(values.get('name') || '').trim();
-    const senderEmail = String(values.get('senderEmail') || '').trim();
-    const message = String(values.get('message') || '').trim();
-    const composeUrl = new URL(gmailComposeUrl);
-    composeUrl.searchParams.set('su', `Portfolio message from ${name}`);
-    composeUrl.searchParams.set('body', `Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`);
-    window.open(composeUrl.toString(), '_blank', 'noopener,noreferrer');
+    setFormState('sending');
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const data = {
+      name: String(formData.get('name') || '').trim(),
+      email: String(formData.get('senderEmail') || '').trim(),
+      message: String(formData.get('message') || '').trim(),
+      _subject: 'Portfolio Contact',
+      _replyto: formData.get('senderEmail'),
+    };
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (response.ok) {
+        setFormState('success');
+        form.reset();
+      } else {
+        setFormState('error');
+      }
+    } catch {
+      setFormState('error');
+    }
   };
 
   return (
@@ -102,7 +123,7 @@ export default function Contact() {
             <span className="grid h-12 w-12 flex-none place-items-center rounded-xl border border-sec/30 bg-sec/10 text-2xl text-sec" aria-hidden="true">✉</span>
           </div>
 
-          <form onSubmit={openGmailDraft}>
+          <form onSubmit={sendMessage}>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="text-sm font-semibold text-fg" htmlFor="contact-name">
                 Name
@@ -117,12 +138,32 @@ export default function Contact() {
               Message
               <textarea id="contact-message" name="message" required minLength={5} maxLength={3000} rows={6} className={`${fieldClass} resize-y`} />
             </label>
-            <button type="submit" className="btn-primary mt-6 w-full justify-between rounded-xl">
-              <span>Send Message</span><span aria-hidden="true">↗</span>
-            </button>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              Gmail will open with your message ready to send to {profile.email}.
-            </p>
+
+            <div className="mt-6 flex flex-col gap-3">
+              <button
+                type="submit"
+                disabled={formState === 'sending'}
+                className="btn-primary w-full justify-center rounded-xl transition-opacity disabled:opacity-50"
+              >
+                {formState === 'sending' ? (
+                  <>Mengirim… <span aria-hidden="true">⏳</span></>
+                ) : formState === 'success' ? (
+                  <>Terkirim! <span aria-hidden="true">✓</span></>
+                ) : (
+                  <>Send Message <span aria-hidden="true">→</span></>
+                )}
+              </button>
+              {formState === 'error' && (
+                <p className="text-xs text-red-400 text-center">
+                  Gagal mengirim. Silakan coba lagi atau kirim langsung ke {profile.email}
+                </p>
+              )}
+              {formState === 'idle' && (
+                <p className="mt-3 text-xs leading-relaxed text-muted text-center">
+                  Pesan dikirim melalui FormSubmit ke {profile.email}. Email pertama butuh konfirmasi sekali — periksa email dan klik tautan "Activate Form" untuk mengaktifkan form.
+                </p>
+              )}
+            </div>
           </form>
         </Reveal>
       </div>
