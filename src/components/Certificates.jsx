@@ -7,7 +7,7 @@ function CertificateCard({ certificate, index }) {
   return (
     <Reveal delay={index * 80} className="group spot flex flex-col overflow-hidden rounded-2xl border border-line/10 bg-card/70 transition-colors hover:border-sec/30 hover:bg-card/90">
       <div className="flex items-start gap-4 p-5">
-        <div className="flex-none grid h-12 w-12 place-items-center rounded-xl border border-sec/20 bg-sec/10 px-1.5 text-center text-[9px] font-bold uppercase leading-tight tracking-wider text-sec">
+        <div className="flex-none grid min-h-12 min-w-12 place-items-center rounded-xl border border-sec/20 bg-sec/10 px-2 py-1.5 text-center text-[8px] font-bold uppercase leading-tight tracking-tight text-sec">
           {badge}
         </div>
         <div className="min-w-0 flex-auto overflow-hidden h-auto">
