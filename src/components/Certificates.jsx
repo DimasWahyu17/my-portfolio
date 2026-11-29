@@ -10,7 +10,7 @@ function CertificateCard({ certificate, index }) {
         <div className="flex-none grid h-12 w-12 place-items-center rounded-xl border border-sec/20 bg-sec/10 px-1.5 text-center text-[9px] font-bold uppercase leading-tight tracking-wider text-sec">
           {badge}
         </div>
-        <div className="min-w-0 flex-1 overflow-hidden">
+        <div className="min-w-0 flex-auto overflow-hidden h-auto">
           <h3 className="font-display text-base font-semibold leading-snug break-words">{title}</h3>
           <p className="mt-1 text-sm break-words text-muted">{issuer} <span className="text-muted/50">·</span> <span className="font-mono text-xs text-muted/70">{date}</span></p>
         </div>
