@@ -57,7 +57,4 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body::before { animation: none; opacity: .6; }
-  /* Keep a short opacity reveal, but remove spatial movement for reduced-motion users. */
-  [data-aos] { transform: none !important; transition-duration: 180ms !important; }
-  .animate-float, .animate-marquee { animation: none; }
 }
