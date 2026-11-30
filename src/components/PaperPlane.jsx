@@ -6,7 +6,6 @@ const norm = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export default function PaperPlane() {
   const ref = useRef(null);
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const cv = ref.current, g = cv.getContext('2d');
     const p = { x: -60, y: 0, a: 0 }, target = { x: 0, y: 0 }, trail = [];
     let w = 0, h = 0, t = 0, raf = 0, hovering = false;
