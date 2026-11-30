@@ -73,7 +73,7 @@ export default function Hero({ onPlay }) {
           <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{profile.lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={profile.cv} download="CV_Dimas_Wahyu.pdf" className="btn-primary" style={{ background: 'linear-gradient(135deg,#7adfd0,#6bb8ff)' }}>
-              ⬇ Download CV
+              Download CV
             </a>
             <button onClick={onPlay} className="btn-ghost"><Plane className="h-5 w-5" />Fly the plane</button>
             <a href="#contact" className="btn-ghost">Contact me</a>

@@ -110,7 +110,7 @@ export default function Contact() {
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost px-4 py-2"><TechIcon name="LinkedIn" className="h-5 w-5" />LinkedIn</a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost px-4 py-2"><TechIcon name="GitHub" className="h-5 w-5" />GitHub</a>
-            {profile.cv && <a href={profile.cv} download className="btn-ghost px-4 py-2">⬇ CV</a>}
+            {profile.cv && <a href={profile.cv} download className="btn-ghost px-4 py-2">CV</a>}
           </div>
         </Reveal>
 
