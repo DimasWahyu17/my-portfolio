@@ -1,6 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
-import 'lenis/dist/lenis.css';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Rail from './components/Rail';
 import Hero from './components/Hero';
@@ -17,21 +15,6 @@ const SkyGame = lazy(() => import('./components/SkyGame'));
 
 export default function App() {
   const [sky, setSky] = useState(false);
-  const lenisRef = useRef(null);
-
-  useEffect(() => {
-    const lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.1 });
-    lenisRef.current = lenis;
-    return () => {
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (sky) lenisRef.current?.stop();
-    else lenisRef.current?.start();
-  }, [sky]);
 
   // Soft spotlight that follows the cursor on .spot cards
   useEffect(() => {

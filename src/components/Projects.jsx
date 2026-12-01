@@ -42,6 +42,7 @@ function ImageModal({ state, onClose, onChange }) {
           <img
             src={current.src}
             alt={`${project.title} - ${current.label}`}
+            loading="lazy"
             className="max-h-[72vh] w-full object-contain"
           />
           {images.length > 1 && (
@@ -147,11 +148,11 @@ function ProjectCard({ p, i, onOpenModal }) {
             }`}
           >
             <img
-              src={current.src}
-              alt={`${p.title} - ${current.label}`}
-              loading="lazy"
-              decoding="async"
-              className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                                      src={current.src}
+                                      alt={`${p.title} - ${current.label}`}
+                                      loading="lazy"
+                                      decoding="async"
+                                      className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
                 isContain ? 'object-contain' : 'object-cover object-center'
               }`}
             />
