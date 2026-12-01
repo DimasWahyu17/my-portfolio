@@ -101,7 +101,7 @@ export default function StationCard({ station, onContinue }) {
   return (
     <div
       className="glass fixed inset-x-3 bottom-[84px] z-10 max-h-[42dvh] overflow-auto border-2 p-5 shadow-2xl md:inset-x-auto md:bottom-auto md:right-5 md:top-1/2 md:max-h-[64vh] md:w-96 md:-translate-y-1/2"
-      style={{ borderColor: station.color }}
+      style={{ borderColor: station.color, touchAction: 'pan-y' }}
       role="region"
       aria-live="polite"
     >
