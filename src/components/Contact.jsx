@@ -150,17 +150,12 @@ export default function Contact() {
                 ) : formState === 'success' ? (
                   <>Terkirim! <span aria-hidden="true">✓</span></>
                 ) : (
-                  <>Send Message <span aria-hidden="true">→</span></>
+                  'Send Message'
                 )}
               </button>
               {formState === 'error' && (
                 <p className="text-xs text-red-400 text-center">
                   Gagal mengirim. Silakan coba lagi atau kirim langsung ke {profile.email}
-                </p>
-              )}
-              {formState === 'idle' && (
-                <p className="mt-3 text-xs leading-relaxed text-muted text-center">
-                  Pesan dikirim melalui FormSubmit ke {profile.email}. Email pertama butuh konfirmasi sekali — periksa email dan klik tautan "Activate Form" untuk mengaktifkan form.
                 </p>
               )}
             </div>
